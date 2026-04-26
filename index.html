@@ -2,131 +2,251 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Лабораторная работа №2</title>
-    <!-- Подключаем стили Слайдера -->
-    <link rel="stylesheet" href="https://jsdelivr.net"/>
+    
+    <link rel="stylesheet" href="swiper-bundle.min.css">
+    
     <style>
-        body { font-family: Arial, sans-serif; padding: 20px; background: #f4f4f4; }
-        .section { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
         
-        /* Стили слайдера */
-        .swiper { width: 100%; height: 200px; border: 1px solid #ddd; }
-        .swiper-slide { display: flex; align-items: center; justify-content: center; font-size: 20px; background: #eee; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
 
-        /* Стили калькулятора */
-        .calc-container { display: flex; gap: 20px; }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 { text-align: center; color: #1a73e8; }
+
+        .section {
+            background: #fff;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            margin-top: 0;
+            font-size: 1.4em;
+            border-left: 4px solid #1a73e8;
+            padding-left: 15px;
+        }
+
+        .swiper {
+            width: 100%;
+            height: 130px;
+            margin-top: 20px;
+        }
+
+        .swiper-slide {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .swiper-slide img {
+            height: 80px; 
+            width: auto;
+            max-width: 150px;
+            object-fit: contain;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: 0.3s ease;
+        }
+
+        .swiper-slide img:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+       
+        .calc-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 650px) {
+            .calc-wrapper { grid-template-columns: 1fr; }
+        }
+
         .form-group { margin-bottom: 15px; }
-        select, input { width: 200px; padding: 8px; display: block; }
-        button { padding: 10px 20px; background: #007bff; color: white; border: none; cursor: pointer; border-radius: 4px; }
-        #resultField { width: 300px; border: 1px solid #000; padding: 15px; min-height: 100px; background: #fff; }
+        
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover { background-color: #1557b0; }
+
+        #resultDisplay {
+            border: 2px dashed #1a73e8;
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-color: #f8f9fa;
+        }
+
+        .highlight { color: #1a73e8; font-weight: bold; }
     </style>
 </head>
 <body>
 
-    <!-- Задание 2: Слайдер -->
+<div class="container">
+    <h1>Лабораторная работа №2</h1>
+
+    
     <div class="section">
-        <h2>Задание 2. Слайдер</h2>
-        <div class="swiper">
+        <h2>Задание 2. Наши партнеры</h2>
+        <div class="swiper mySwiper">
             <div class="swiper-wrapper">
-                <div class="swiper-slide">Лого 1</div>
-                <div class="swiper-slide">Лого 2</div>
-                <div class="swiper-slide">Лого 3</div>
-                <div class="swiper-slide">Лого 4</div>
+                <div class="swiper-slide"><img src="img/1.jpg" alt="Logo 1"></div>
+                <div class="swiper-slide"><img src="img/2.jpg" alt="Logo 2"></div>
+                <div class="swiper-slide"><img src="img/3.jpg" alt="Logo 3"></div>
+                <div class="swiper-slide"><img src="img/4.jpg" alt="Logo 4"></div>
+                <div class="swiper-slide"><img src="img/5.jpg" alt="Logo 5"></div>
             </div>
+          
             <div class="swiper-button-next"></div>
             <div class="swiper-button-prev"></div>
         </div>
     </div>
 
-    <!-- Задание 3: Калькулятор -->
     <div class="section">
         <h2>Задание 3. Калькулятор вкладов</h2>
-        <div class="calc-container">
-            <div class="form">
+        <div class="calc-wrapper">
+            <div class="inputs">
                 <div class="form-group">
                     <label>Вид вклада</label>
                     <select id="depositType">
-                        <option value="">Выберите...</option>
-                        <option value="replenishable">Пополняемый</option>
+                        <option value="" disabled selected>Выберите вариант...</option>
+                        <option value="replenish">Пополняемый</option>
                         <option value="term">Срочный</option>
                     </select>
                 </div>
                 <div class="form-group">
                     <label>Срок вклада</label>
-                    <select id="depositTerm">
+                    <select id="depositTerm" disabled>
                         <option value="">Сначала выберите вид</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>Сумма, руб.</label>
-                    <input type="number" id="amount" placeholder="Введите сумму">
+                    <label>Сумма вклада (руб.)</label>
+                    <input type="number" id="depositSum" placeholder="Например: 50000">
                 </div>
-                <button onclick="calculate()">Рассчитать</button>
+                <button onclick="calculateResult()">Рассчитать доход</button>
             </div>
-            <div id="resultField">Здесь появится результат расчета...</div>
+
+            <div id="resultDisplay">
+                <div id="textInner">Здесь отобразится результат вашего расчета</div>
+            </div>
         </div>
     </div>
+</div>
 
-    <!-- Подключаем скрипты -->
-    <script src="https://jsdelivr.net"></script>
-    <script>
-        // 1. Инициализация слайдера
-        const swiper = new Swiper('.swiper', {
-            navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
-            slidesPerView: 3,
-            spaceBetween: 30
-        });
 
-        // 2. Логика калькулятора
-        const data = {
-            replenishable: {
-                "6 месяцев": 20, "1 год": 22, "1,5 года": 15, "2 года": 10
-            },
-            term: {
-                "3 месяца": 20, "6 месяцев": 22, "9 месяцев": 23, "1 год": 24, "1,5 года": 18, "2 года": 15
-            }
-        };
+<script src="swiper-bundle.min.js"></script>
 
-        const typeSelect = document.getElementById('depositType');
-        const termSelect = document.getElementById('depositTerm');
-
-        // Обновление сроков при смене вида вклада
-        typeSelect.addEventListener('change', function() {
-            const type = this.value;
-            termSelect.innerHTML = '<option value="">Выберите срок</option>';
-            
-            if (type && data[type]) {
-                Object.keys(data[type]).forEach(term => {
-                    let opt = document.createElement('option');
-                    opt.value = data[type][term]; // Значение — это процентная ставка
-                    opt.textContent = term;
-                    termSelect.appendChild(opt);
-                });
-            }
-        });
-
-        function calculate() {
-            const typeText = typeSelect.options[typeSelect.selectedIndex].text;
-            const termText = termSelect.options[termSelect.selectedIndex].text;
-            const rate = parseFloat(termSelect.value);
-            const amount = parseFloat(document.getElementById('amount').value);
-
-            // Валидация
-            if (!typeSelect.value || !termSelect.value || isNaN(amount) || amount <= 0) {
-                alert("Пожалуйста, заполните все поля корректно");
-                return;
-            }
-
-            // Логика расчета: Простая формула (Сумма + Сумма * Процент) 
-            // Примечание: Для точности можно учитывать срок в месяцах, но обычно в таких лабах 
-            // считается, что указанный процент — это доход за весь период.
-            const total = amount + (amount * (rate / 100));
-
-            document.getElementById('resultField').innerHTML = `
-                Вклад "<b>${typeText}</b>" на срок "<b>${termText}</b>" на сумму <b>${amount} руб.</b><br><br>
-                В конце срока вы получите <b>${total.toFixed(2)} руб.</b>
-            `;
+<script>
+    
+    const swiper = new Swiper(".mySwiper", {
+        slidesPerView: 4,     
+        spaceBetween: 20,     
+        loop: true,           
+        autoplay: { delay: 2500, disableOnInteraction: false },
+        navigation: {
+            nextEl: ".swiper-button-next",
+            prevEl: ".swiper-button-prev",
+        },
+        breakpoints: {
+            320: { slidesPerView: 1 },
+            480: { slidesPerView: 2 },
+            768: { slidesPerView: 3 },
+            1024: { slidesPerView: 4 }
         }
-    </script>
+    });
+
+    
+    const rates = {
+        replenish: { "6 месяцев - 20%": 20, "1 год - 22%": 22, "1.5 года - 15%": 15, "2 года - 10%": 10 },
+        term: { "3 месяца - 20%": 20, "6 месяцев - 22%": 22, "9 месяцев - 23%": 23, "1 год - 24%": 24, "1.5 года - 18%": 18, "2 года - 15%": 15 }
+    };
+
+    const typeEl = document.getElementById('depositType');
+    const termEl = document.getElementById('depositTerm');
+
+    typeEl.addEventListener('change', function() {
+        const selectedType = this.value;
+        termEl.disabled = false;
+        termEl.innerHTML = '<option value="" disabled selected>Выберите срок...</option>';
+        
+        for (let label in rates[selectedType]) {
+            let opt = document.createElement('option');
+            opt.value = rates[selectedType][label];
+            opt.textContent = label;
+            termEl.appendChild(opt);
+        }
+    });
+
+    function calculateResult() {
+        const sum = parseFloat(document.getElementById('depositSum').value);
+        const rate = parseFloat(termEl.value);
+        const typeName = typeEl.options[typeEl.selectedIndex].text;
+        const termName = termEl.options[termEl.selectedIndex].text;
+
+        if (!typeEl.value || !termEl.value || isNaN(sum) || sum <= 0) {
+            alert("Пожалуйста, заполните все поля корректно");
+            return;
+        }
+
+        const total = sum + (sum * (rate / 100));
+
+        document.getElementById('textInner').innerHTML = `
+            Вклад: <span class="highlight">${typeName}</span><br><br>
+            Срок: <span class="highlight">${termName}</span><br><br>
+            Сумма: <span class="highlight">${sum.toLocaleString()} ₽</span><br><hr>
+            Итого к выплате:<br><br>
+            <span class="highlight" style="font-size: 1.5em;">${total.toLocaleString()} ₽</span>
+        `;
+    }
+</script>
+
 </body>
 </html>
